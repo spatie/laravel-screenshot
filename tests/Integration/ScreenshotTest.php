@@ -159,6 +159,17 @@ it('will execute javascript in html screenshots', function () {
     expect($this->targetPath)->toBeFile();
 });
 
+it('can wait for a selector that contains quotes', function (string $selector) {
+    Screenshot::html('<div data-state="ready">Ready</div>')
+        ->waitForSelector($selector)
+        ->save($this->targetPath);
+
+    expect($this->targetPath)->toBeFile();
+})->with([
+    'single quotes' => "[data-state='ready']",
+    'double quotes' => '[data-state="ready"]',
+]);
+
 it('can wait for a timeout before taking screenshot', function () {
     Screenshot::url($this->url)
         ->waitForTimeout(500)

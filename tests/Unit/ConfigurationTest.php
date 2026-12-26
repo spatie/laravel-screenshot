@@ -54,6 +54,12 @@ it('applies write options to file when enabled', function () {
     expect(invade($browsershot)->writeOptionsToFile)->toBeTrue();
 });
 
+it('writes options to a file by default', function () {
+    $config = require __DIR__.'/../../config/laravel-screenshot.php';
+
+    expect($config['browsershot']['write_options_to_file'])->toBeTrue();
+});
+
 it('does not apply write options to file when disabled', function () {
     Config::set('laravel-screenshot.browsershot.write_options_to_file', false);
 

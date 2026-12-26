@@ -93,7 +93,9 @@ class BrowsershotDriver implements ScreenshotDriver
         }
 
         if ($options->waitForSelector !== null) {
-            $browsershot->waitForFunction("document.querySelector('{$options->waitForSelector}') !== null");
+            $selector = json_encode($options->waitForSelector, JSON_THROW_ON_ERROR);
+
+            $browsershot->waitForFunction("document.querySelector({$selector}) !== null");
         }
 
         if ($options->waitForTimeout !== null) {
