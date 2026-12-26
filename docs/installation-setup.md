@@ -15,7 +15,7 @@ This package supports multiple screenshot drivers. You can set the driver via th
 
 ### Browsershot driver (default)
 
-The Browsershot driver requires the `spatie/browsershot` package:
+The Browsershot driver requires version 5.6 or higher of the `spatie/browsershot` package:
 
 ```bash
 composer require spatie/browsershot
@@ -79,7 +79,7 @@ return [
         'node_modules_path' => env('LARAVEL_SCREENSHOT_NODE_MODULES_PATH'),
         'bin_path' => env('LARAVEL_SCREENSHOT_BIN_PATH'),
         'temp_path' => env('LARAVEL_SCREENSHOT_TEMP_PATH'),
-        'write_options_to_file' => env('LARAVEL_SCREENSHOT_WRITE_OPTIONS_TO_FILE', false),
+        'write_options_to_file' => env('LARAVEL_SCREENSHOT_WRITE_OPTIONS_TO_FILE', true),
         'no_sandbox' => env('LARAVEL_SCREENSHOT_NO_SANDBOX', false),
     ],
 
