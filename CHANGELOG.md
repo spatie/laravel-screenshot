@@ -2,6 +2,22 @@
 
 All notable changes to `laravel-screenshot` will be documented in this file.
 
+## 1.2.1 - 2026-12-26
+
+### What's changed
+
+* Require version 5.6 or higher of `spatie/browsershot`, which contains security fixes. Browsershot stays optional when you use another driver.
+* Write the Browsershot options to a file by default. If you published the config file, set `write_options_to_file` to `true` yourself.
+* Support selectors that contain quotes in `waitForSelector()`
+
+If Composer keeps an older version of this package, update both packages:
+
+```bash
+composer require spatie/browsershot:^5.6 -W
+composer update spatie/laravel-screenshot
+```
+**Full Changelog**: https://github.com/spatie/laravel-screenshot/compare/1.2.0...1.2.1
+
 ## 1.1.2 - 2026-12-26
 
 ### What's changed
